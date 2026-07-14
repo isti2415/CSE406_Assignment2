@@ -30,7 +30,3 @@ jupyter notebook AES.ipynb
 ## Checks
 
 The three official FIPS-197 vectors — one per key size — are verified on every run; see `selftest()`. The S-box isn't pasted in as a table. It's generated from the multiplicative inverse in GF(2^8) plus the affine transform, then compared against the standard values so you can see it comes out right.
-
-## On the mode
-
-The multi-block demo uses ECB with PKCS#7 padding because it maps directly onto the block cipher and keeps things readable. ECB shouldn't be used for real data: identical plaintext blocks encrypt to identical ciphertext blocks, so it leaks structure. CBC or CTR fixes that.
